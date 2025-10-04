@@ -1,0 +1,80 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5em;
+  color: #1b1b1b;
+  background-image: url("https://images.unsplash.com/photo-1542349314-b0ceb4d90f2d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2xvdWRzfGVufDB8fDB8fHww");
+  background-size: cover;
+  background-attachment: fixed;
+  text-align: center;
+  padding-top: 50px;
+}
+
+h1 {
+  font-size: 2.5em;
+  color: #0c356a;
+  text-shadow: 2px 2px 5px white;
+}
+
+#textbox {
+  font-size: 2.5em;
+  background-color: rgba(128, 251, 255, 0.8);
+  border: 2px solid #00bcd4;
+  border-radius: 15px;
+  padding: 10px;
+  width: 60%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+
+#textbox:focus {
+  box-shadow: 0 0 15px rgba(0, 188, 212, 0.7);
+}
+
+#convertbutton {
+  font-size: 1em;
+  color: white;
+  margin-top: 20px;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 10px;
+  background-color: #009688;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#convertbutton:hover {
+  background-color: #26a69a;
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+#error {
+  background-color: rgba(255, 235, 59, 0.9);
+  border-radius: 10px;
+  padding: 10px;
+  display: inline-block;
+  margin-top: 15px;
+  border: 1px solid black;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#result{
+  background-color: rgba(0, 255, 200, 0.9);
+  border-radius: 10px;
+  padding: 10px;
+  display: none;
+  margin-top: 20px;
+  border: 1px solid black;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.5s ease forwards;
+  margin-left: 550px;
+  margin-right: 550px;
+}
+
+/* Fade-in animation for result */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
