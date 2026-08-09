@@ -1,26 +1,50 @@
+import { convertTemperature, formatResult, getFormula } from './temperature.js'
 
-function convert() {
-  const input = document.getElementById("textbox").value;
-  const result = document.getElementById("result");
+const form = document.querySelector('#converter-form')
+const input = document.querySelector('#temperature')
+const fromUnit = document.querySelector('#from-unit')
+const toUnit = document.querySelector('#to-unit')
+const result = document.querySelector('#result')
+const resultValue = document.querySelector('#result-value')
+const formula = document.querySelector('#formula')
+const errorMessage = document.querySelector('#error-message')
+const swapButton = document.querySelector('#swap-units')
 
-  if (input === "") {
-    result.style.display = "block";
-    result.textContent = "Please enter a value.";
-    return;
+function renderConversion() {
+  const value = Number(input.value)
+
+  if (input.value.trim() === '' || !Number.isFinite(value)) {
+    errorMessage.textContent = 'Enter a valid temperature to continue.'
+    errorMessage.hidden = false
+    result.hidden = true
+    return
   }
 
-  if (document.getElementById("toFahrenheit").checked) {
-    const output = (input * 9 / 5 + 32).toFixed(2);
-    result.textContent = `${output} °F`;
-    result.style.display = "block";
-  } 
-  else if (document.getElementById("toCelsius").checked) {
-    const output = ((input - 32) * 5 / 9).toFixed(2);
-    result.textContent = `${output} °C`;
-    result.style.display = "block";
-  } 
-  else {
-    result.textContent = "Please select a conversion option.";
-    result.style.display = "block";
+  try {
+    const converted = convertTemperature(value, fromUnit.value, toUnit.value)
+    resultValue.textContent = formatResult(converted, toUnit.value)
+    formula.textContent = getFormula(value, fromUnit.value, toUnit.value)
+    errorMessage.hidden = true
+    result.hidden = false
+    result.classList.remove('result-card--updated')
+    requestAnimationFrame(() => result.classList.add('result-card--updated'))
+  } catch (error) {
+    errorMessage.textContent = error.message
+    errorMessage.hidden = false
+    result.hidden = true
   }
 }
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  renderConversion()
+})
+
+swapButton.addEventListener('click', () => {
+  const previousFrom = fromUnit.value
+  fromUnit.value = toUnit.value
+  toUnit.value = previousFrom
+  renderConversion()
+})
+
+renderConversion()

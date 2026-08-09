@@ -1,34 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Temperature Converter</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fast, accessible temperature converter for Celsius, Fahrenheit, and Kelvin.">
+  <meta name="theme-color" content="#0f172a">
+  <title>Thermo | Temperature Converter</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <form>
-        <h1>Temperature Conversion</h1><br>
+  <main class="page-shell">
+    <section class="converter-card" aria-labelledby="page-title">
+      <header>
+        <span class="brand-mark" aria-hidden="true">°</span>
+        <div>
+          <p class="eyebrow">Instant conversion</p>
+          <h1 id="page-title">Temperature converter</h1>
+          <p class="subtitle">Convert Celsius, Fahrenheit, and Kelvin with precision.</p>
+        </div>
+      </header>
 
-        <input type="number" id="textbox" value="0"><br><br>
+      <form id="converter-form">
+        <label class="input-group" for="temperature">
+          <span>Temperature</span>
+          <input id="temperature" name="temperature" type="number" value="0" step="any" inputmode="decimal" required>
+        </label>
 
-        <div id="error">
-            <input type="radio" id="toFahrenheit" name="unit">
-            <label for="toFahrenheit">Celsius ➡️ Fahrenheit</label>
-            <br>
-            <input type="radio" id="toCelsius" name="unit">
-            <label for="toCelsius">Fahrenheit ➡️ Celsius</label>
+        <div class="unit-row">
+          <label for="from-unit">From
+            <select id="from-unit" name="from-unit">
+              <option value="celsius">Celsius (°C)</option>
+              <option value="fahrenheit">Fahrenheit (°F)</option>
+              <option value="kelvin">Kelvin (K)</option>
+            </select>
+          </label>
+
+          <button class="swap-button" id="swap-units" type="button" aria-label="Swap temperature units" title="Swap units">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12m0 0-3-3m3 3-3 3M17 17H5m0 0 3 3m-3-3 3-3"/></svg>
+          </button>
+
+          <label for="to-unit">To
+            <select id="to-unit" name="to-unit">
+              <option value="fahrenheit">Fahrenheit (°F)</option>
+              <option value="celsius">Celsius (°C)</option>
+              <option value="kelvin">Kelvin (K)</option>
+            </select>
+          </label>
         </div>
 
-        <br><br>
+        <button class="convert-button" type="submit">Convert temperature</button>
+      </form>
 
-        <button type="button" id="convertbutton" onclick="convert()">Convert</button>
+      <output id="result" class="result-card" for="temperature from-unit to-unit" aria-live="polite">
+        <span>Converted value</span>
+        <strong id="result-value">32 °F</strong>
+        <small id="formula">(0 × 9/5) + 32</small>
+      </output>
 
-        <br><br>
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+    </section>
+    <p class="page-note">Accurate formulas · No data leaves your browser</p>
+  </main>
 
-        <label id="result"></label>
-    </form>
-
-    <script src="index.js"></script>
+  <script type="module" src="index.js"></script>
 </body>
 </html>
